@@ -1,301 +1,1397 @@
-<!doctype html>
-<html lang="EN-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!DOCTYPE html>
+<html lang="en">
 
-    <title>POP Web Game</title>
+<head>
+    <meta charset="UTF-8">
 
-    <meta name="title" content="POP Raylib Web game">
-    <meta name="description" content="POP game using raylib">
-    <meta name="keywords" content="raylib, programming, examples, html5, C, C++, library, learn, games, videogames">
-    <meta name="viewport" content="width=device-width">
-    
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="https://www.raylib.com/favicon.ico">
+    <title>Snake Game | Thiri Win</title>
 
     <style>
-      body {
-        font-family: arial;
-        margin: 0;
-        padding: none;
-      }
 
-      #header {
-        width: 100%;
-        height: 80px;
-        background-color: #888888;
-      }
+        /* =========================================
+           Global Styles
+        ========================================= */
 
-      /* NOTE: raylib logo is embedded in the page as base64 png image */
-      #logo {
-        width:64px;
-        height:64px;
-        float:left;
-        position:relative;
-        margin:10px;
-        background-image:url('data:image/png;base64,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')
-      }
+        :root {
+            --primary: #8056ad;
+            --primary-dark: #634087;
+            --lavender: #e4d5f3;
+            --lavender-light: #f0e7fa;
+            --surface: #ffffff;
+            --border: #e4ddea;
+            --text-muted: #665d70;
+            --shadow: 0 8px 28px #38234c0b;
+        }
 
-      .emscripten { padding-right: 0; margin-left: auto; margin-right: auto; display: block; }
-      div.emscripten { text-align: center; }
-      div.emscripten_border { border: 1px solid black; }
+        * {
+            box-sizing: border-box;
+        }
 
-      /* NOTE: Canvas *must not* have any border or padding, or mouse coords will be wrong */
-      canvas.emscripten {
-        border: 0px none;
-        background: black;
-        width: 512;
-        height: 512;
-      }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #30243d;
+            background: #f8f5fb;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
 
-      .spinner {
-        height: 30px;
-        width: 30px;
-        margin: 0;
-        margin-top: 20px;
-        margin-left: 20px;
-        display: inline-block;
-        vertical-align: top;
-        -webkit-animation: rotation .8s linear infinite;
-        -moz-animation: rotation .8s linear infinite;
-        -o-animation: rotation .8s linear infinite;
-        animation: rotation 0.8s linear infinite;
-        border-left: 5px solid black;
-        border-right: 5px solid black;
-        border-bottom: 5px solid black;
-        border-top: 5px solid red;
-        border-radius: 100%;
-        background-color: rgb(245, 245, 245);
-      }
-      @-webkit-keyframes rotation {
-        from {-webkit-transform: rotate(0deg);}
-        to {-webkit-transform: rotate(360deg);}
-      }
-      @-moz-keyframes rotation {
-        from {-moz-transform: rotate(0deg);}
-        to {-moz-transform: rotate(360deg);}
-      }
-      @-o-keyframes rotation {
-        from {-o-transform: rotate(0deg);}
-        to {-o-transform: rotate(360deg);}
-      }
-      @keyframes rotation {
-        from {transform: rotate(0deg);}
-        to {transform: rotate(360deg);}
-      }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
 
-      #status {
-        display: inline-block;
-        vertical-align: top;
-        margin-top: 30px;
-        margin-left: 20px;
-        font-weight: bold;
-        color: rgb(40, 40, 40);
-      }
+        button {
+            font-family: inherit;
+        }
 
-      #progress {
-        height: 0px;
-        width: 0px;
-      }
+        /* =========================================
+           Header
+        ========================================= */
 
-      #controls {
-        display: inline-block;
-        float: right;
-        vertical-align: top;
-        margin-top: 15px;
-        margin-right: 20px;
-      }
+        .header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
 
-      #output {
-        width: 100%;
-        height: 140px;
-        margin: 0 auto;
-        margin-top: 10px;
-        display: block;
-        background-color: black;
-        color: rgb(37, 174, 38);
-        font-family: 'Lucida Console', Monaco, monospace;
-        outline: none;
-      }
+        .header-container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
 
-      input[type=button] {
-        background-color: lightgray;
-        border: 4px solid darkgray;
-        color: black;
-        text-decoration: none;
-        cursor: pointer;
-        width: 140px;
-        height: 50px;
-        margin-left: 10px;
-      }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
-      input[type=button]:hover {
-        background-color: #f5f5f5ff;
-        border-color: black;
-      }
+        .brand-icon {
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--lavender-light);
+            font-size: 28px;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .brand-subtitle {
+            margin: 4px 0 0;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .portfolio-link {
+            background: var(--lavender-light);
+            color: var(--primary-dark);
+            padding: 12px 18px;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        .portfolio-link:hover {
+            background: var(--lavender);
+        }
+
+        /* =========================================
+           Main Container
+        ========================================= */
+
+        .main-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            flex: 1;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .project-label {
+            display: inline-block;
+            background: var(--lavender-light);
+            color: var(--primary-dark);
+            border-radius: 30px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .intro h1 {
+            font-size: clamp(30px, 4vw, 46px);
+            margin: 18px 0 12px;
+        }
+
+        .intro p {
+            max-width: 650px;
+            margin: 0 auto;
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           Technology Tags
+        ========================================= */
+
+        .technology-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .technology-tag {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--primary-dark);
+        }
+
+        /* =========================================
+           Game Container
+        ========================================= */
+
+        .game-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .game-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .game-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .game-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .control-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 40px;
+            padding: 10px 16px;
+            background: var(--lavender-light);
+            border: 1px solid transparent;
+            border-radius: 9px;
+            color: var(--primary-dark);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .control-button:hover {
+            background: var(--lavender);
+        }
+
+        .control-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .primary-button {
+            background: var(--primary);
+            color: white;
+        }
+
+        .primary-button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* =========================================
+           Raylib / Emscripten Canvas
+
+           Original game resolution: 1500 x 600
+        ========================================= */
+
+        .emscripten {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            padding-right: 0;
+        }
+
+        .emscripten_border {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1500 / 600;
+            overflow: hidden;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        canvas.emscripten {
+            display: block;
+            position: absolute;
+
+            width: 1500px;
+            height: 600px;
+
+            max-width: none;
+
+            left: 50%;
+            top: 50%;
+
+            transform-origin: center center;
+
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: white;
+            outline: none;
+        }
+
+        /* =========================================
+           Fullscreen
+        ========================================= */
+
+        .emscripten_border:fullscreen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 100%;
+            height: 100%;
+
+            border: 0;
+            border-radius: 0;
+            background: white;
+        }
+
+        /* =========================================
+           Loading Status
+        ========================================= */
+
+        .loading-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .loading-container[hidden] {
+            display: none;
+        }
+
+        .spinner {
+            width: 22px;
+            height: 22px;
+            border: 3px solid var(--lavender);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: rotation 0.8s linear infinite;
+        }
+
+        @keyframes rotation {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        #status {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        #progress {
+            width: 100px;
+            height: 8px;
+            accent-color: var(--primary);
+        }
+
+        /* =========================================
+           Game Instructions
+        ========================================= */
+
+        .instructions {
+            margin-top: 20px;
+            padding: 18px;
+            background: var(--lavender-light);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .instructions h2 {
+            margin: 0 0 10px;
+            font-size: 15px;
+            color: var(--primary-dark);
+        }
+
+        .instructions p {
+            margin: 6px 0;
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+
+        .keyboard-controls {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin: 12px 0;
+        }
+
+        kbd {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 34px;
+            height: 34px;
+            background: white;
+            border: 1px solid var(--border);
+            border-bottom: 3px solid var(--border);
+            border-radius: 6px;
+            color: var(--primary-dark);
+            font-size: 17px;
+        }
+
+        /* =========================================
+           Project Information
+        ========================================= */
+
+        .project-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .info-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .info-icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .info-card h3 {
+            font-size: 16px;
+            margin: 0 0 10px;
+        }
+
+        .info-card p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           Debug Console
+        ========================================= */
+
+        #output {
+            display: none;
+            width: 100%;
+            min-height: 140px;
+            margin-top: 15px;
+            background: #222222;
+            color: #80d99a;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: monospace;
+        }
+
+        /* =========================================
+           Footer
+        ========================================= */
+
+        .footer {
+            text-align: center;
+            padding: 25px 20px;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer p {
+            margin: 6px 0;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* =========================================
+           Responsive Design
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            .project-info {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .game-toolbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .header-container {
+                padding: 15px;
+                flex-wrap: wrap;
+            }
+
+            .brand-title {
+                font-size: 18px;
+            }
+
+            .brand-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 23px;
+            }
+
+            .portfolio-link {
+                padding: 10px 14px;
+                font-size: 12px;
+            }
+
+            .main-container {
+                padding: 25px 12px;
+            }
+
+            .game-card {
+                padding: 10px;
+                border-radius: 12px;
+            }
+
+            .game-controls {
+                width: 100%;
+            }
+
+            .control-button {
+                flex: 1 1 40%;
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .project-info {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .intro p {
+                font-size: 13px;
+            }
+        }
+
     </style>
-  </head>
-  <body>
-    <div id="header">
-        <a id="logo" href="https://www.raylib.com"></a>
+</head>
 
-        <div class="spinner" id='spinner'></div>
-        <div class="emscripten" id="status">Downloading...</div>
+<body>
 
-        <span id='controls'>
-          <span><input type="button" value="📜 SOURCE CODE" onclick="location.href='https://github.com/raysan5/raylib';"/></span>
-          <span><input type="button" value="🖵 FULLSCREEN" onclick="Module.requestFullscreen(false, false)"></span>
-          <span><input type="button" id="btn-audio" value="🔇 MUTE" onclick="toggleAudio()"></span>
-        </span>
+    <!-- =========================================
+         Header
+    ========================================== -->
 
-        <div class="emscripten">
-          <progress value="0" max="100" id="progress" hidden=1></progress>
+    <header class="header">
+
+        <div class="header-container">
+
+            <a
+                class="brand"
+                href="https://portfolio.thiri.net"
+            >
+
+                <div class="brand-icon">🐍</div>
+
+                <div>
+
+                    <h2 class="brand-title">
+                        Snake Game
+                    </h2>
+
+                    <p class="brand-subtitle">
+                        Developed by Thiri Win
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a
+                class="portfolio-link"
+                href="https://portfolio.thiri.net"
+            >
+                ← Back to Portfolio
+            </a>
+
         </div>
-    </div>
 
-    <div class="emscripten_border">
-      <canvas class="emscripten" id="canvas" oncontextmenu="event.preventDefault()" tabindex=-1></canvas>
-    </div>
+    </header>
 
-    <textarea id="output" rows="8"></textarea>
+    <!-- =========================================
+         Main Content
+    ========================================== -->
 
-    <script type='text/javascript' src="https://cdn.jsdelivr.net/gh/eligrey/FileSaver.js/dist/FileSaver.min.js"> </script>
-    <script type='text/javascript'>
-        function saveFileFromMEMFSToDisk(memoryFSname, localFSname)     // This can be called by C/C++ code
-        {
-            var isSafari = false; // Not supported, navigator.userAgent access is being restricted
-            //var isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+    <main class="main-container">
+
+        <section class="intro">
+
+            <span class="project-label">
+                UNIVERSITY PROJECT
+            </span>
+
+            <h1>Classic Snake Game</h1>
+
+            <p>
+                A classic interactive Snake Game developed
+                using C and Raylib, compiled into WebAssembly
+                to run directly in your web browser.
+                Collect food, grow your snake and challenge
+                yourself as the difficulty increases.
+            </p>
+
+            <div class="technology-tags">
+
+                <span class="technology-tag">
+                    C
+                </span>
+
+                <span class="technology-tag">
+                    Raylib
+                </span>
+
+                <span class="technology-tag">
+                    WebAssembly
+                </span>
+
+                <span class="technology-tag">
+                    Emscripten
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             Game Section
+        ====================================== -->
+
+        <section class="game-card">
+
+            <div class="game-toolbar">
+
+                <div class="game-heading">
+                    🎮 Play Snake
+                </div>
+
+                <div class="game-controls">
+
+                    <button
+                        class="control-button primary-button"
+                        onclick="restartGame()"
+                    >
+                        ↻ Restart
+                    </button>
+
+                    <button
+                        class="control-button"
+                        id="btn-fullscreen"
+                        onclick="enterFullscreen()"
+                        disabled
+                    >
+                        ⛶ Fullscreen
+                    </button>
+
+                    <button
+                        class="control-button"
+                        id="btn-audio"
+                        onclick="toggleAudio()"
+                    >
+                        🔇 Mute
+                    </button>
+
+                    <a
+                        class="control-button"
+                        href="https://github.com/ThiriWin-hub/interactivegameproject2025"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Source Code ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Loading Status -->
+
+            <div
+                class="loading-container"
+                id="loading-container"
+            >
+
+                <div
+                    class="spinner"
+                    id="spinner"
+                ></div>
+
+                <div
+                    class="emscripten"
+                    id="status"
+                    role="status"
+                >
+                    Loading game...
+                </div>
+
+                <progress
+                    id="progress"
+                    value="0"
+                    max="100"
+                    hidden
+                ></progress>
+
+            </div>
+
+            <!-- =================================
+                 Original Raylib Game Canvas
+            ================================== -->
+
+            <div
+                class="emscripten_border"
+                id="game-frame"
+            >
+
+                <canvas
+                    class="emscripten"
+                    id="canvas"
+                    width="1500"
+                    height="600"
+                    oncontextmenu="event.preventDefault()"
+                    tabindex="0"
+                    aria-label="Snake Game"
+                ></canvas>
+
+            </div>
+
+            <!-- =================================
+                 Game Instructions
+            ================================== -->
+
+            <div class="instructions">
+
+                <h2>How to Play</h2>
+
+                <div class="keyboard-controls">
+
+                    <kbd>←</kbd>
+                    <kbd>↑</kbd>
+                    <kbd>↓</kbd>
+                    <kbd>→</kbd>
+
+                </div>
+
+                <p>
+                    Use the arrow keys to control your snake.
+                </p>
+
+                <p>
+                    Collect red food to increase your score
+                    and grow your snake. The game becomes
+                    faster as you progress through the levels.
+                </p>
+
+                <p>
+                    Press ENTER after Game Over to restart.
+                </p>
+
+                <p>
+                    For the best experience, play using
+                    a desktop or laptop keyboard.
+                </p>
+
+            </div>
+
+            <!-- Hidden Debug Console -->
+
+            <textarea
+                id="output"
+                rows="8"
+                aria-label="Game debug output"
+                readonly
+            ></textarea>
+
+        </section>
+
+        <!-- =====================================
+             Game Features
+        ====================================== -->
+
+        <section class="project-info">
+
+            <article class="info-card">
+
+                <div class="info-icon">🏆</div>
+
+                <h3>Dynamic Scoring</h3>
+
+                <p>
+                    Earn points by collecting food and
+                    increase the length of your snake
+                    as your score grows.
+                </p>
+
+            </article>
+
+            <article class="info-card">
+
+                <div class="info-icon">⚡</div>
+
+                <h3>Progressive Difficulty</h3>
+
+                <p>
+                    Advance through different levels
+                    with increasing game speed for
+                    a more challenging experience.
+                </p>
+
+            </article>
+
+            <article class="info-card">
+
+                <div class="info-icon">💻</div>
+
+                <h3>Browser-Based Gameplay</h3>
+
+                <p>
+                    Built using C and Raylib and compiled
+                    into WebAssembly, allowing the game
+                    to run directly in a web browser.
+                </p>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- =========================================
+         Footer
+    ========================================== -->
+
+    <footer class="footer">
+
+        <p>
+            Designed and developed by
+
+            <a href="https://portfolio.thiri.net">
+                Thiri Win
+            </a>
+        </p>
+
+        <p>
+            Built with C,
+
+            <a
+                href="https://www.raylib.com"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Raylib
+            </a>
+
+            and WebAssembly.
+        </p>
+
+        <p>
+            Principles of Programming — University Project
+        </p>
+
+    </footer>
+
+    <!-- =========================================
+         FileSaver Integration
+    ========================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/gh/eligrey/FileSaver.js/dist/FileSaver.min.js"
+    ></script>
+
+    <script>
+
+        function saveFileFromMEMFSToDisk(
+            memoryFSname,
+            localFSname
+        ) {
+
             var data = FS.readFile(memoryFSname);
-            var blob;
 
-            if (isSafari) blob = new Blob([data.buffer], { type: "application/octet-stream" });
-            else blob = new Blob([data.buffer], { type: "application/octet-binary" });
+            var blob = new Blob(
+                [data],
+                {
+                    type: "application/octet-stream"
+                }
+            );
 
-            // NOTE: SaveAsDialog is a browser setting. For example, in Google Chrome,
-            // in Settings/Advanced/Downloads section you have a setting:
-            // 'Ask where to save each file before downloading' - which you can set true/false.
-            // If you enable this setting it would always ask you and bring the SaveAsDialog
             saveAs(blob, localFSname);
         }
+
     </script>
-    <script type='text/javascript'>
-        var statusElement = document.querySelector('#status');
-        var progressElement = document.querySelector('#progress');
-        var spinnerElement = document.querySelector('#spinner');
+
+    <!-- =========================================
+         Emscripten Configuration
+    ========================================== -->
+
+    <script>
+
+        var statusElement =
+            document.querySelector("#status");
+
+        var progressElement =
+            document.querySelector("#progress");
+
+        var spinnerElement =
+            document.querySelector("#spinner");
+
+        var loadingContainer =
+            document.querySelector("#loading-container");
+
+        var fullscreenButton =
+            document.querySelector("#btn-fullscreen");
+
+        var gameCanvas =
+            document.querySelector("#canvas");
+
+        var gameFrame =
+            document.querySelector("#game-frame");
+
+        /* =====================================
+           Preserve Original Game Resolution
+        ====================================== */
+
+        const GAME_WIDTH = 1500;
+        const GAME_HEIGHT = 600;
+
+        function fitGame() {
+
+            const availableWidth =
+                gameFrame.clientWidth;
+
+            const availableHeight =
+                gameFrame.clientHeight;
+
+            const scale = Math.min(
+                availableWidth / GAME_WIDTH,
+                availableHeight / GAME_HEIGHT
+            );
+
+            gameCanvas.style.setProperty(
+                "width",
+                GAME_WIDTH + "px",
+                "important"
+            );
+
+            gameCanvas.style.setProperty(
+                "height",
+                GAME_HEIGHT + "px",
+                "important"
+            );
+
+            gameCanvas.style.position =
+                "absolute";
+
+            gameCanvas.style.left = "50%";
+
+            gameCanvas.style.top = "50%";
+
+            gameCanvas.style.transformOrigin =
+                "center center";
+
+            gameCanvas.style.transform =
+                "translate(-50%, -50%) scale(" +
+                scale +
+                ")";
+        }
+
+        /* =====================================
+           Emscripten Module
+        ====================================== */
+
         var Module = {
+
             preRun: [],
-            postRun: [],
-            print: (function() {
-                var element = document.querySelector('#output');
 
-                if (element) element.value = '';    // Clear browser cache
+            postRun: [
 
-                return function(text) {
-                    if (arguments.length > 1) text = Array.prototype.slice.call(arguments).join(' ');
-                    // These replacements are necessary if you render to raw HTML
-                    //text = text.replace(/&/g, "&amp;");
-                    //text = text.replace(/</g, "&lt;");
-                    //text = text.replace(/>/g, "&gt;");
-                    //text = text.replace('\n', '<br>', 'g');
-                    console.log(text);
+                function () {
 
-                    if (element) {
-                        element.value += text + "\n";
-                        element.scrollTop = element.scrollHeight; // focus on bottom
-                    }
-                };
-            })(),
-            printErr: function(text) {
-                if (arguments.length > 1) text = Array.prototype.slice.call(arguments).join(' ');
+                    loadingContainer.hidden = true;
+
+                    fullscreenButton.disabled = false;
+
+                    fitGame();
+
+                    gameCanvas.focus({
+                        preventScroll: true
+                    });
+                }
+            ],
+
+            print: function (text) {
+
+                if (arguments.length > 1) {
+
+                    text = Array.prototype.slice
+                        .call(arguments)
+                        .join(" ");
+                }
+
+                console.log(text);
+
+                var outputElement =
+                    document.querySelector("#output");
+
+                if (outputElement) {
+
+                    outputElement.value +=
+                        text + "\n";
+
+                    outputElement.scrollTop =
+                        outputElement.scrollHeight;
+                }
+            },
+
+            printErr: function (text) {
+
+                if (arguments.length > 1) {
+
+                    text = Array.prototype.slice
+                        .call(arguments)
+                        .join(" ");
+                }
 
                 console.error(text);
             },
-            canvas: (function() {
-                var canvas = document.querySelector('#canvas');
 
-                // As a default initial behavior, pop up an alert when webgl context is lost.
-                // To make your application robust, you may want to override this behavior before shipping!
-                // See http://www.khronos.org/registry/webgl/specs/latest/1.0/#5.15.2
-                canvas.addEventListener("webglcontextlost", function(e) { alert('WebGL context lost. You will need to reload the page.'); e.preventDefault(); }, false);
+            canvas: (function () {
 
-                return canvas;
+                gameCanvas.addEventListener(
+
+                    "webglcontextlost",
+
+                    function (event) {
+
+                        event.preventDefault();
+
+                        alert(
+                            "WebGL context lost. " +
+                            "Please restart the game."
+                        );
+                    },
+
+                    false
+                );
+
+                return gameCanvas;
+
             })(),
-            setStatus: function(text) {
-                if (!Module.setStatus.last) Module.setStatus.last = { time: Date.now(), text: '' };
-                if (text === Module.setStatus.last.text) return;
 
-                var m = text.match(/([^(]+)\((\d+(\.\d+)?)\/(\d+)\)/);
+            setStatus: function (text) {
+
+                if (!Module.setStatus.last) {
+
+                    Module.setStatus.last = {
+                        time: Date.now(),
+                        text: ""
+                    };
+                }
+
+                if (
+                    text === Module.setStatus.last.text
+                ) {
+                    return;
+                }
+
+                var match = text.match(
+                    /([^(]+)\((\d+(\.\d+)?)\/(\d+)\)/
+                );
+
                 var now = Date.now();
 
-                if (m && now - Module.setStatus.last.time < 30) return; // If this is a progress update, skip it if too soon
+                if (
+                    match &&
+                    now - Module.setStatus.last.time < 30
+                ) {
+                    return;
+                }
 
                 Module.setStatus.last.time = now;
+
                 Module.setStatus.last.text = text;
 
-                if (m) {
-                    text = m[1];
-                    progressElement.value = parseInt(m[2])*100;
-                    progressElement.max = parseInt(m[4])*100;
-                    progressElement.hidden = true;
+                if (match) {
+
+                    text = match[1];
+
+                    progressElement.value =
+                        parseFloat(match[2]);
+
+                    progressElement.max =
+                        parseFloat(match[4]);
+
+                    progressElement.hidden = false;
+
                     spinnerElement.hidden = false;
+
                 } else {
-                    progressElement.value = null;
-                    progressElement.max = null;
+
                     progressElement.hidden = true;
-                    if (!text) spinnerElement.style.display = 'none';
+
+                    spinnerElement.hidden = !text;
                 }
 
-                statusElement.innerHTML = text;
+                statusElement.textContent = text;
+
+                loadingContainer.hidden = !text;
             },
+
             totalDependencies: 0,
-            monitorRunDependencies: function(left) {
-                this.totalDependencies = Math.max(this.totalDependencies, left);
-                Module.setStatus(left ? 'Preparing... (' + (this.totalDependencies-left) + '/' + this.totalDependencies + ')' : 'All downloads complete.');
-            },
-            //noInitialRun: true
+
+            monitorRunDependencies: function (left) {
+
+                this.totalDependencies = Math.max(
+                    this.totalDependencies,
+                    left
+                );
+
+                Module.setStatus(
+
+                    left
+
+                        ? "Preparing game... (" +
+                          (this.totalDependencies - left) +
+                          "/" +
+                          this.totalDependencies +
+                          ")"
+
+                        : "All downloads complete."
+                );
+            }
         };
 
-        Module.setStatus('Downloading...');
+        Module.setStatus("Downloading game...");
 
-        window.onerror = function() {
-            Module.setStatus('Exception thrown, see JavaScript console');
-            spinnerElement.style.display = 'none';
-            Module.setStatus = function(text) { if (text) Module.printErr('[post-exception status] ' + text); };
-        };
-    </script>
+        /* =====================================
+           Error Handling
+        ====================================== */
 
-    <!-- REF: https://developers.google.com/web/updates/2018/11/web-audio-autoplay -->
-    <script type='text/javascript'>
-        var audioBtn = document.querySelector('#btn-audio');
+        window.onerror = function () {
 
-        // An array of all contexts to resume on the page
-        const audioContexList = [];
-        (function() {
-            // A proxy object to intercept AudioContexts and
-            // add them to the array for tracking and resuming later
-            self.AudioContext = new Proxy(self.AudioContext, {
-                construct(target, args) {
-                    const result = new target(...args);
-                    audioContexList.push(result);
-                    if (result.state == "suspended") audioBtn.value = "🔈 RESUME";
-                    return result;
+            loadingContainer.hidden = false;
+
+            spinnerElement.hidden = true;
+
+            progressElement.hidden = true;
+
+            statusElement.textContent =
+                "Unable to load the game. Please restart.";
+
+            Module.setStatus = function (text) {
+
+                if (text) {
+
+                    Module.printErr(text);
                 }
-            });
-        })();
+            };
+        };
 
-        function toggleAudio() {
-            var resumed = false;
-            audioContexList.forEach(ctx => {
-                if (ctx.state == "suspended") { ctx.resume(); resumed = true; }
-                else if (ctx.state == "running") ctx.suspend();
+        /* =====================================
+           Responsive Canvas
+        ====================================== */
+
+        const gameResizeObserver =
+            new ResizeObserver(function () {
+
+                fitGame();
             });
 
-            if (resumed) audioBtn.value = "🔇 MUTE";
-            else audioBtn.value = "🔈 RESUME";
+        gameResizeObserver.observe(gameFrame);
+
+        window.addEventListener(
+            "resize",
+            fitGame
+        );
+
+        fitGame();
+
+        /* =====================================
+           Restart Game
+        ====================================== */
+
+        function restartGame() {
+
+            window.location.reload();
         }
+
+        /* =====================================
+           Fullscreen
+        ====================================== */
+
+        async function enterFullscreen() {
+
+            try {
+
+                if (document.fullscreenElement) {
+
+                    await document.exitFullscreen();
+
+                } else if (
+                    gameFrame.requestFullscreen
+                ) {
+
+                    await gameFrame.requestFullscreen();
+                }
+
+                fitGame();
+
+                gameCanvas.focus({
+                    preventScroll: true
+                });
+
+            } catch (error) {
+
+                console.error(
+                    "Fullscreen error:",
+                    error
+                );
+            }
+        }
+
+        document.addEventListener(
+
+            "fullscreenchange",
+
+            function () {
+
+                fitGame();
+
+                fullscreenButton.textContent =
+                    document.fullscreenElement
+
+                        ? "⛶ Exit Fullscreen"
+
+                        : "⛶ Fullscreen";
+
+                gameCanvas.focus({
+                    preventScroll: true
+                });
+            }
+        );
+
+        /* =====================================
+           Keyboard Focus
+        ====================================== */
+
+        gameCanvas.addEventListener(
+
+            "click",
+
+            function () {
+
+                gameCanvas.focus({
+                    preventScroll: true
+                });
+            }
+        );
+
+        gameCanvas.addEventListener(
+
+            "keydown",
+
+            function (event) {
+
+                var gameKeys = [
+
+                    "ArrowUp",
+
+                    "ArrowDown",
+
+                    "ArrowLeft",
+
+                    "ArrowRight",
+
+                    "Enter",
+
+                    " "
+                ];
+
+                if (gameKeys.includes(event.key)) {
+
+                    event.preventDefault();
+                }
+            }
+        );
+
     </script>
+
+    <!-- =========================================
+         Audio Controls
+    ========================================== -->
+
+    <script>
+
+        var audioButton =
+            document.querySelector("#btn-audio");
+
+        const audioContextList = [];
+
+        if (window.AudioContext) {
+
+            window.AudioContext = new Proxy(
+
+                window.AudioContext,
+
+                {
+
+                    construct(target, args) {
+
+                        const result =
+                            Reflect.construct(
+                                target,
+                                args
+                            );
+
+                        audioContextList.push(result);
+
+                        if (
+                            result.state === "suspended"
+                        ) {
+
+                            audioButton.textContent =
+                                "🔈 Resume Audio";
+                        }
+
+                        return result;
+                    }
+                }
+            );
+        }
+
+        async function toggleAudio() {
+
+            if (audioContextList.length === 0) {
+
+                gameCanvas.focus({
+                    preventScroll: true
+                });
+
+                return;
+            }
+
+            var shouldResume = audioContextList.some(
+
+                function (context) {
+
+                    return context.state === "suspended";
+                }
+            );
+
+            for (const context of audioContextList) {
+
+                try {
+
+                    if (
+                        shouldResume &&
+                        context.state === "suspended"
+                    ) {
+
+                        await context.resume();
+
+                    } else if (
+                        !shouldResume &&
+                        context.state === "running"
+                    ) {
+
+                        await context.suspend();
+                    }
+
+                } catch (error) {
+
+                    console.error(error);
+                }
+            }
+
+            audioButton.textContent = shouldResume
+
+                ? "🔇 Mute"
+
+                : "🔈 Resume Audio";
+
+            gameCanvas.focus({
+                preventScroll: true
+            });
+        }
+
+    </script>
+
+    <!-- =========================================
+         Required Emscripten Script Placeholder
+         Do not remove this section
+    ========================================== -->
+
     {{{ SCRIPT }}}
-  </body>
+
+</body>
+
 </html>
